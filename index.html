@@ -15,920 +15,353 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    // Physics unless the visitor asks for reduced motion; they get the pills
+    // laid out flat and open. The pills stay hidden until pop.js places them.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('physics');
+  </script>
 </head>
 
 <body>
-  <div class="page page--single view--landing">
-    <header class="intro">
-      <div class="intro-header">
-        <h1>Sam Hardman <button type="button" class="weather-toggle" aria-label="Current weather in NYC">
-          <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-            <path d="M164,72a76.2,76.2,0,0,0-20.26,2.73,55.63,55.63,0,0,0-9.41-11.54l9.51-13.57a8,8,0,1,0-13.11-9.18L121.22,54A55.9,55.9,0,0,0,96,48c-.58,0-1.16,0-1.74,0L91.37,31.71a8,8,0,1,0-15.75,2.77L78.5,50.82A56.1,56.1,0,0,0,55.23,65.67L41.61,56.14a8,8,0,1,0-9.17,13.11L46,78.77A55.55,55.55,0,0,0,40,104c0,.57,0,1.15,0,1.72L23.71,108.6a8,8,0,0,0,1.38,15.88,8.24,8.24,0,0,0,1.39-.12l16.32-2.88a55.74,55.74,0,0,0,5.86,12.42A52,52,0,0,0,84,224h80a76,76,0,0,0,0-152ZM56,104a40,40,0,0,1,72.54-23.24,76.26,76.26,0,0,0-35.62,40,52.14,52.14,0,0,0-31,4.17A40,40,0,0,1,56,104ZM164,208H84a36,36,0,1,1,4.78-71.69c-.37,2.37-.63,4.79-.77,7.23a8,8,0,0,0,16,.92,58.91,58.91,0,0,1,1.88-11.81c0-.16.09-.32.12-.48A60.06,60.06,0,1,1,164,208Z"/>
-          </svg>
-          <span class="weather-popover" role="tooltip"><span id="intro-weather">—</span> in <span id="intro-location">NYC</span></span>
-        </button></h1>
-      </div>
-      <p class="intro-bio">Designer and researcher building accessible interfaces for emerging technologies. Currently designing trading tools for energy markets at <a href="https://www.electronx.com/">ElectronX</a>. Previously led design at Radiant Commons shipping privacy-preserving tools for <a href="https://github.com/penumbra-zone">Penumbra</a>. Hacking on <a href="https://mythril.cc/">Mythril</a> in my free time.</p>
-    </header>
-
-    <section class="landing">
-      <h1 class="landing-name" style="--i:0">Sam Hardman</h1>
-      <p class="landing-text"><span class="landing-sentence" style="--i:1">I’m a designer based in NYC </span><span class="landing-sentence" style="--i:2">with extensive experience leading product development in early-stage startups. </span><span class="landing-sentence" style="--i:3">Currently, I design trading tools for energy markets at <a class="widget widget--link" href="https://www.electronx.com/">ElectronX</a>. </span><span class="landing-sentence" style="--i:4">Lately, I’ve been reading <em>An Entirely Synthetic Fish</em> and <em>An Engine, Not a Camera</em>.</span></p>
-      <p class="landing-text"><span class="landing-sentence" data-sentence="weather" style="--i:5">Outside, it’s <span class="widget" data-source="Open-Meteo"><span id="land-weather">68°F and partly cloudy</span></span>, </span><span class="landing-sentence" data-sentence="sunset" style="--i:6">the sun <span id="land-sunset-verb">sets</span> at <span class="widget" data-source="Open-Meteo"><span id="land-sunset">7:42 PM</span></span>, </span><span class="landing-sentence" data-sentence="mta" style="--i:7"><span id="land-mta">the subway is running normally</span>, </span><span class="landing-sentence" data-sentence="mets" style="--i:8">and <span id="land-mets">the <span class="widget" data-source="MLB Stats API">Mets <span class="widget-aside">(14&#8209;12)</span></span> host the <span class="widget" data-source="MLB Stats API">Phillies <span class="widget-aside">(14&#8209;12)</span></span> tonight at <span class="widget" data-source="MLB Stats API">7:05 PM</span></span>.</span></p>
-      <p class="landing-text"><span class="landing-sentence" data-sentence="snp" style="--i:9">Elsewhere, the S&amp;P 500 is <span class="widget" data-source="Stooq"><span id="land-snp">up 8% YTD</span></span>, </span><span class="landing-sentence" data-sentence="trends" style="--i:10"><span data-prefix-when-first="Elsewhere, this week’s">this week’s</span> most-read article on Wikipedia was <a class="widget widget--link" id="land-trends" href="#" data-source="Wikipedia Top 25 Report">loading…</a>, </span><span class="landing-sentence" data-sentence="iss" style="--i:11">and the ISS is passing over <span id="land-iss">the <span class="widget" data-source="wheretheiss.at + BigDataCloud">Pacific Ocean</span></span>.</span></p>
-      <p class="landing-text"><span class="landing-sentence" data-sentence="otd" style="--i:12">On this day in <span class="widget" data-source="Wikipedia"><span id="land-otd-year">1429</span></span>, <span id="land-otd-text">Joan of Arc lifted the siege of Orléans</span>.</span></p>
-      <div class="landing-cta">
-        <a class="landing-cta-link" style="--i:13" href="https://www.linkedin.com/in/samuelhardman" rel="noopener noreferrer">LinkedIn</a>
-        <a class="landing-cta-link" style="--i:14" href="https://github.com/smmhrdmn" rel="noopener noreferrer">GitHub</a>
-        <a class="landing-cta-link" style="--i:15" href="https://www.are.na/sam-hardman/channels" rel="noopener noreferrer">Are.na</a>
-        <a class="landing-cta-link" style="--i:16" href="https://x.com/dismissforever" rel="noopener noreferrer">Twitter</a>
+  <main class="pills">
+    <section class="pill pill--about">
+      <div class="pill-head"><h1 class="pill-title">Sam Hardman</h1></div>
+      <div class="pill-body">
+        <p>I’m a designer based in NYC with extensive experience leading product development in early-stage startups.</p>
       </div>
     </section>
-  </div>
+
+    <section class="pill pill--now" data-teaser=".chip">
+      <div class="pill-head"><h2 class="pill-title">Now</h2><span class="pill-teaser"></span></div>
+      <div class="pill-body">
+        <p>Currently, I design trading tools for energy markets at <a class="chip" href="https://www.electronx.com/">ElectronX</a>.</p>
+      </div>
+    </section>
+
+    <section class="pill pill--reading" data-teaser="em">
+      <div class="pill-head"><h2 class="pill-title">Reading</h2><span class="pill-teaser"></span></div>
+      <div class="pill-body">
+        <p>Lately, I’ve been reading <em>An Engine, Not a Camera</em>.</p>
+      </div>
+    </section>
+
+    <section class="pill pill--sketches" data-teaser="a">
+      <div class="pill-head"><h2 class="pill-title">Work</h2><span class="pill-teaser"></span></div>
+      <div class="pill-body">
+        <p>Portfolio available on request. In the meantime, here are some <a href="https://www.are.na/sam-hardman/sketching-flxy_5ttbdo">sketches</a>.</p>
+      </div>
+    </section>
+
+    <section class="pill pill--outside" data-teaser=".chip">
+      <div class="pill-head"><h2 class="pill-title">Outside</h2><span class="pill-teaser"></span></div>
+      <div class="pill-body">
+        <p data-sentence="weather" hidden>It’s <span class="chip" id="weather"></span> in New York.</p>
+        <p data-sentence="sunset" hidden>The sun <span id="sunset-verb">sets</span> at <span class="chip" id="sunset"></span>.</p>
+        <p data-sentence="mta" hidden><span id="mta"></span>.</p>
+        <p data-sentence="mets" hidden><span id="mets"></span>.</p>
+      </div>
+    </section>
+
+    <section class="pill pill--elsewhere" data-teaser=".chip">
+      <div class="pill-head"><h2 class="pill-title">Elsewhere</h2><span class="pill-teaser"></span></div>
+      <div class="pill-body">
+        <p data-sentence="snp" hidden>The S&amp;P 500 is <span class="chip" id="snp"></span>.</p>
+        <p data-sentence="trends" hidden>This week’s most-read article on Wikipedia was <a class="chip" id="trends" href="#"></a>.</p>
+        <p data-sentence="iss" hidden>The ISS is passing over <span id="iss"></span>.</p>
+      </div>
+    </section>
+
+    <section class="pill pill--history" data-teaser="#otd-year">
+      <div class="pill-head"><h2 class="pill-title">On this day</h2><span class="pill-teaser"></span></div>
+      <div class="pill-body">
+        <p data-sentence="otd" hidden>In <span class="chip" id="otd-year"></span>, <span id="otd-text"></span>.</p>
+      </div>
+    </section>
+
+    <section class="pill pill--link">
+      <div class="pill-head"><h2 class="pill-title">LinkedIn</h2></div>
+      <div class="pill-body"><a href="https://www.linkedin.com/in/samuelhardman">@samuelhardman</a></div>
+    </section>
+    <section class="pill pill--link">
+      <div class="pill-head"><h2 class="pill-title">GitHub</h2></div>
+      <div class="pill-body"><a href="https://github.com/smmhrdmn">@smmhrdmn</a></div>
+    </section>
+    <section class="pill pill--link">
+      <div class="pill-head"><h2 class="pill-title">Are.na</h2></div>
+      <div class="pill-body"><a href="https://www.are.na/sam-hardman/channels">@sam-hardman</a></div>
+    </section>
+    <section class="pill pill--link">
+      <div class="pill-head"><h2 class="pill-title">Twitter</h2></div>
+      <div class="pill-body"><a href="https://x.com/dismissforever">@dismissforever</a></div>
+    </section>
+  </main>
 
   <script>
-    (function() {
-      // Sentence names whose real fetch is still in flight (lost the reveal-time
-      // race against PER_FETCH_TIMEOUT_MS). Populated/drained by track() below.
-      const pending = new Set();
+    // Live data for the Outside, Elsewhere and On this day pills. Each sentence
+    // starts hidden and appears once its data lands; a failed source just stays
+    // hidden. window.pillsReady resolves when everything has settled (or after
+    // MAX_WAIT_MS), and later arrivals fire 'pills:update' so pop.js can resize.
+    (function () {
+      const MAX_WAIT_MS = 3500;
+      let ready = false;
+      const sentence = name => document.querySelector('[data-sentence="' + name + '"]');
+      const changed = () => { if (ready) dispatchEvent(new Event('pills:update')); };
+      const show = name => { const el = sentence(name); if (el) { el.hidden = false; changed(); } };
+      const hide = name => { const el = sentence(name); if (el) { el.remove(); changed(); } };
+      const $ = id => document.getElementById(id);
 
-      function hideSentence(name) {
-        const el = document.querySelector('[data-sentence="' + name + '"]');
-        if (!el) return;
-        // A sentence that's already on screen (post-reveal, or a late straggler
-        // that already faded in) gets a soft exit instead of popping away.
-        const isVisible = el.classList.contains('is-loaded') || el.classList.contains('is-shown');
-        if (isVisible) {
-          el.classList.add('is-hiding');
-          // Mask the paragraph for the same reason as handleLateResolution's
-          // late-success path: the display:none below reflows the paragraph,
-          // so it should land while the paragraph is softened, not sharp.
-          const p = el.closest('.landing-text');
-          const maskable = !!p && p.style.display !== 'none';
-          if (maskable) p.classList.add('is-resettling');
-          setTimeout(() => {
-            el.hidden = true;
-            el.style.display = 'none';
-            resettlePunctuation();
-            if (maskable) p.classList.remove('is-resettling');
-          }, 300);
-        } else {
-          el.classList.remove('is-pending');
-          el.hidden = true;
-          el.style.display = 'none';
-        }
-      }
-
-      // fixTrailingPunctuation() mutates the last visible sentence's trailing
-      // comma into a period (and swaps in a paragraph-opening prefix on the new
-      // first sentence). Both mutations need to be undoable, since late-arriving
-      // or late-failing sentences can change which sentence is first/last after
-      // the initial reveal — so we snapshot the original text once, up front,
-      // and always restore-then-reapply on every run.
-      const originalTrailingText = new WeakMap();
-      const originalPrefixText = new WeakMap();
-      function capturePunctuationOriginals() {
-        document.querySelectorAll('.landing-sentence').forEach(el => {
-          const lastChild = el.lastChild;
-          if (lastChild && lastChild.nodeType === Node.TEXT_NODE) {
-            originalTrailingText.set(el, lastChild.textContent);
-          }
-        });
-        document.querySelectorAll('[data-prefix-when-first]').forEach(el => {
-          originalPrefixText.set(el, el.textContent);
-        });
-      }
-      capturePunctuationOriginals();
-
-      function fixTrailingPunctuation() {
-        // Undo any widget/punctuation wrapping first — this function only
-        // produces correct results against the pristine DOM shape that
-        // capturePunctuationOriginals() snapshotted. Safe to call on its
-        // own (not just paired with preventOrphanPunctuation()), since it
-        // fully restores the un-wrapped shape itself.
-        unwrapNowrap();
-        document.querySelectorAll('.landing-text').forEach(p => {
-          // A sentence fed by a fetch that hasn't resolved yet isn't actually
-          // visible even though it lacks [hidden] — it's just not revealed yet.
-          const visible = [...p.querySelectorAll('.landing-sentence:not([hidden])')]
-            .filter(el => !(el.dataset.sentence && pending.has(el.dataset.sentence)));
-          if (!visible.length) { p.style.display = 'none'; return; }
-          p.style.display = '';
-
-          // Restore originals first so this is idempotent no matter how many
-          // times it re-runs, or in what order sentences resolve/fail.
-          visible.forEach(el => {
-            const original = originalTrailingText.get(el);
-            if (original != null && el.lastChild && el.lastChild.nodeType === Node.TEXT_NODE) {
-              el.lastChild.textContent = original;
-            }
-          });
-          p.querySelectorAll('[data-prefix-when-first]').forEach(el => {
-            const original = originalPrefixText.get(el);
-            if (original != null) el.textContent = original;
-          });
-
-          const last = visible[visible.length - 1];
-          const lastChild = last.lastChild;
-          if (lastChild && lastChild.nodeType === Node.TEXT_NODE) {
-            lastChild.textContent = lastChild.textContent.replace(/,\s*$/, '.');
-          }
-          // If the first visible sentence has a prefix-when-first marker, swap to that text
-          const first = visible[0];
-          const prefix = first.querySelector('[data-prefix-when-first]');
-          if (prefix) prefix.textContent = prefix.dataset.prefixWhenFirst;
-        });
-      }
-
-      function widget(text, opts) {
+      function chip(text, opts) {
         opts = opts || {};
         const s = document.createElement('span');
-        s.className = 'widget';
-        if (opts.source) s.setAttribute('data-source', opts.source);
-        s.appendChild(document.createTextNode(text));
+        s.className = 'chip';
+        if (opts.source) s.dataset.source = opts.source;
+        s.textContent = text;
         if (opts.aside) {
-          s.appendChild(document.createTextNode(' '));
           const a = document.createElement('span');
-          a.className = 'widget-aside';
-          a.textContent = opts.aside;
+          a.className = 'chip-aside';
+          a.textContent = ' ' + opts.aside;
           s.appendChild(a);
         }
         return s;
       }
-
-      // Weather code → label (WMO codes via Open-Meteo)
-      const WMO = {
-        0: 'clear', 1: 'mostly clear', 2: 'partly cloudy', 3: 'overcast',
-        45: 'foggy', 48: 'foggy',
-        51: 'drizzly', 53: 'drizzly', 55: 'drizzly',
-        56: 'freezing drizzle', 57: 'freezing drizzle',
-        61: 'lightly raining', 63: 'raining', 65: 'pouring',
-        66: 'freezing rain', 67: 'freezing rain',
-        71: 'lightly snowing', 73: 'snowing', 75: 'heavy snow',
-        77: 'snow grains',
-        80: 'showering', 81: 'showering', 82: 'pouring',
-        85: 'snowing', 86: 'heavy snow',
-        95: 'thunderstorming', 96: 'thunderstorming with hail', 99: 'thunderstorming with hail'
-      };
-
+      function fill(el, parts) {
+        el.replaceChildren(...parts.map(p => typeof p === 'string' ? document.createTextNode(p) : p));
+      }
       function formatTime12(date) {
         let h = date.getHours();
-        const m = date.getMinutes();
-        const ampm = h >= 12 ? 'PM' : 'AM';
+        const m = date.getMinutes(), ampm = h >= 12 ? 'PM' : 'AM';
         h = h % 12 || 12;
         return h + ':' + String(m).padStart(2, '0') + ' ' + ampm;
       }
 
-      // ----------------------------------------------------------------
-      // Dynamic theme: a sky gradient driven by NYC local time (anchored to
-      // today's real sunrise/sunset) and modified by current weather. Text and
-      // accent colors are forced to meet WCAG AA (>=4.5:1) against the gradient
-      // — the gradient stops are deepened/lightened until the chosen text shade
-      // clears AA against both — so contrast holds in every time × weather mix.
-      // Open the Theme Lab (URL #themelab, or press "t") to scrub time/weather.
-      // ----------------------------------------------------------------
-      const clamp01 = x => (x < 0 ? 0 : x > 1 ? 1 : x);
-      const lerp = (a, b, t) => a + (b - a) * t;
-      const lerpRGB = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
-      const rgbStr = c => 'rgb(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ')';
-      const rgbaStr = (c, a) => 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + a + ')';
+      const jobs = [];
+      const job = (names, p) => jobs.push(p.catch(() => names.forEach(hide)));
 
-      // WCAG 2.x relative luminance + contrast ratio (gamma-correct).
-      const srgbToLin = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
-      const relLum = c => 0.2126 * srgbToLin(c[0]) + 0.7152 * srgbToLin(c[1]) + 0.0722 * srgbToLin(c[2]);
-      function contrast(a, b) { const L1 = relLum(a), L2 = relLum(b); const hi = Math.max(L1, L2), lo = Math.min(L1, L2); return (hi + 0.05) / (lo + 0.05); }
-      const minContrast = (fg, stops) => Math.min.apply(null, stops.map(s => contrast(fg, s)));
-
-      // Blend `color` toward black/white until it clears `target` contrast
-      // against every gradient stop (bounded so it can't loop forever).
-      function pushToContrast(color, stops, toward, target) {
-        let c = color;
-        for (let i = 0; i < 16 && minContrast(c, stops) < target; i++) c = lerpRGB(c, toward, 0.1);
-        return c;
-      }
-
-      // Pull a gradient stop to a safe luminance for its mode so the text AND
-      // the colored accents have contrast headroom: dark skies go genuinely
-      // dark, light skies stay genuinely light. Without this, mid-luminance
-      // skies (e.g. snow at night) leave no room for an AA-compliant accent.
-      const DARK_CEIL = 0.11, LIGHT_FLOOR = 0.22;
-      function constrainStop(c, isDark) {
-        let x = c; const toward = isDark ? [0, 0, 0] : [255, 255, 255];
-        for (let i = 0; i < 24; i++) {
-          const L = relLum(x);
-          if (isDark ? L <= DARK_CEIL : L >= LIGHT_FLOOR) break;
-          x = lerpRGB(x, toward, 0.12);
-        }
-        return x;
-      }
-
-      function nycHour() {
-        const parts = new Intl.DateTimeFormat('en-US', {
-          timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: false
-        }).formatToParts(new Date());
-        let h = +parts.find(p => p.type === 'hour').value;
-        const m = +parts.find(p => p.type === 'minute').value;
-        if (h === 24) h = 0;
-        return h + m / 60;
-      }
-
-      function isoToHour(iso) {
-        if (!iso) return null;
-        const t = ('' + iso).split('T')[1];
-        if (!t) return null;
-        const [h, m] = t.split(':');
-        return (+h) + (+m) / 60;
-      }
-
-      // Gradient keyframes (upper sky → horizon) along the day, anchored to
-      // sunrise (sr) and sunset (ss). Interpolated in RGB between stops.
-      function skyAt(hour, sr, ss) {
-        sr = sr || 6.0; ss = ss || 19.5;
-        const N = [18, 20, 42], Nb = [32, 30, 60]; // deep night
-        const stops = [
-          [0.0, N, Nb],
-          [sr - 1.2, [40, 42, 78], [86, 70, 104]],          // pre-dawn
-          [sr, [196, 208, 234], [255, 220, 192]],           // sunrise: pale blue → peach
-          [sr + 1.6, [220, 232, 248], [248, 250, 252]],     // morning
-          [(sr + ss) / 2, [216, 236, 252], [255, 255, 255]],// midday: sky blue → white
-          [ss - 1.6, [238, 238, 250], [255, 242, 214]],     // late afternoon → warm cream
-          [ss, [255, 210, 162], [250, 172, 150]],           // golden hour: amber → coral
-          [ss + 0.8, [112, 86, 150], [206, 120, 132]],      // dusk: violet → rose
-          [ss + 1.8, N, Nb],                                // night
-          [24.0, N, Nb]
-        ];
-        for (let i = 0; i < stops.length - 1; i++) {
-          const a = stops[i], b = stops[i + 1];
-          if (hour >= a[0] && hour <= b[0]) {
-            const t = (b[0] === a[0]) ? 0 : (hour - a[0]) / (b[0] - a[0]);
-            return { top: lerpRGB(a[1], b[1], t), bottom: lerpRGB(a[2], b[2], t) };
-          }
-        }
-        return { top: N, bottom: Nb };
-      }
-
-      // Warmth peaks near sunrise/sunset (golden-hour accents), 0 midday/night.
-      function warmthAt(hour, sr, ss) {
-        sr = sr || 6.0; ss = ss || 19.5;
-        return clamp01(1 - Math.min(Math.abs(hour - sr), Math.abs(hour - ss)) / 2.0);
-      }
-
-      function weatherCategory(code) {
-        if (code == null) return 'clear';
-        if (code === 0 || code === 1) return 'clear';
-        if (code === 2 || code === 3) return 'cloud';
-        if (code === 45 || code === 48) return 'fog';
-        if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'snow';
-        if (code >= 95) return 'storm';
-        if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return 'rain';
-        return 'clear';
-      }
-
-      // Desaturate / darken / tint a sky color according to conditions.
-      function applyWeather(color, cat) {
-        const avg = (color[0] + color[1] + color[2]) / 3;
-        const gray = [avg, avg, avg];
-        let desat = 0, dark = 1, toward = null, amt = 0;
-        if (cat === 'cloud') { desat = 0.45; dark = 0.93; }
-        else if (cat === 'fog') { desat = 0.7; dark = 0.92; toward = [200, 202, 206]; amt = 0.25; }
-        else if (cat === 'rain') { desat = 0.55; dark = 0.8; toward = [90, 110, 150]; amt = 0.22; }
-        else if (cat === 'snow') { desat = 0.6; dark = 1.0; toward = [232, 238, 248]; amt = 0.35; }
-        else if (cat === 'storm') { desat = 0.6; dark = 0.6; toward = [70, 80, 110]; amt = 0.25; }
-        let c = lerpRGB(color, gray, desat);
-        c = [c[0] * dark, c[1] * dark, c[2] * dark];
-        if (toward) c = lerpRGB(c, toward, amt);
-        return c;
-      }
-
-      const AA = 4.5;          // WCAG AA, normal-size text
-      const AA_ACCENT = 4.5;   // links carry meaning → hold them to AA too
-
-      function computeTheme(hour, code, srIso, ssIso) {
-        const sr = isoToHour(srIso), ss = isoToHour(ssIso);
-        const sky = skyAt(hour, sr, ss);
-        const cat = weatherCategory(code);
-        let top = applyWeather(sky.top, cat);
-        let bottom = applyWeather(sky.bottom, cat);
-
-        // Decide light vs dark text from average luminance, then DEEPEN the
-        // gradient toward black/white until BOTH stops clear AA with that text.
-        // (A gradient spanning mid-luminance can't be read with one text color,
-        // so we compress its range rather than let contrast fail.)
-        const darkText = [22, 22, 26], lightText = [244, 244, 250];
-        const avgLum0 = relLum([(top[0] + bottom[0]) / 2, (top[1] + bottom[1]) / 2, (top[2] + bottom[2]) / 2]);
-        const isDark = avgLum0 < 0.4;
-        const text = isDark ? lightText : darkText;
-        top = constrainStop(top, isDark);
-        bottom = constrainStop(bottom, isDark);
-
-        const stops = [top, bottom];
-        const bgAvg = [(top[0] + bottom[0]) / 2, (top[1] + bottom[1]) / 2, (top[2] + bottom[2]) / 2];
-        // Foreground colors push the OPPOSITE way from the background: lighter
-        // on a dark sky, darker on a light sky.
-        const fgToward = isDark ? [255, 255, 255] : [0, 0, 0];
-
-        // Muted text dims toward the sky but never drops below AA.
-        let textMuted = pushToContrast(lerpRGB(text, bgAvg, 0.4), stops, fgToward, AA);
-
-        // Accent keeps its warm/cool hue but is pushed to AA against the sky.
-        const warmth = warmthAt(hour, sr, ss);
-        let accent = lerpRGB([44, 90, 160], [184, 104, 46], warmth); // cool blue → warm terracotta
-        accent = pushToContrast(accent, stops, fgToward, AA_ACCENT);
-        const accentHover = lerpRGB(accent, isDark ? [255, 255, 255] : [0, 0, 0], 0.22);
-        const accentUnderline = lerpRGB(accent, bgAvg, 0.5);
-
-        return {
-          top, bottom, text, textMuted, accent, accentHover, accentUnderline, isDark,
-          cTop: contrast(text, top), cBottom: contrast(text, bottom),
-          cAccent: minContrast(accent, stops), cat, hour
-        };
-      }
-
-      function setThemeVars(t) {
-        const r = document.documentElement.style;
-        r.setProperty('--bg-top', rgbStr(t.top));
-        r.setProperty('--bg-bottom', rgbStr(t.bottom));
-        r.setProperty('--text', rgbStr(t.text));
-        r.setProperty('--text-muted', rgbStr(t.textMuted));
-        r.setProperty('--accent', rgbStr(t.accent));
-        r.setProperty('--accent-hover', rgbStr(t.accentHover));
-        r.setProperty('--accent-underline', rgbStr(t.accentUnderline));
-        r.setProperty('--widget-bg', t.isDark ? 'rgba(255,255,255,0.14)' : 'rgba(0,0,0,0.05)');
-        r.setProperty('--widget-link-bg', rgbaStr(t.accent, t.isDark ? 0.24 : 0.12));
-        r.setProperty('--widget-link-bg-hover', rgbaStr(t.accent, t.isDark ? 0.34 : 0.18));
-        r.setProperty('--widget-link-text', rgbStr(t.accent));
-        r.setProperty('--selection-bg', rgbStr(t.text));
-        r.setProperty('--selection-text', t.isDark ? rgbStr(t.top) : '#ffffff');
-        document.documentElement.classList.toggle('theme-dark', t.isDark);
-      }
-
-      // Live values from the weather fetch; the Theme Lab can override them.
-      const themeState = { liveCode: null, srIso: null, ssIso: null, forceHour: null, forceCode: undefined };
-      function paintTheme() {
-        const hour = themeState.forceHour != null ? themeState.forceHour : nycHour();
-        const code = themeState.forceCode !== undefined ? themeState.forceCode : themeState.liveCode;
-        const t = computeTheme(hour, code, themeState.srIso, themeState.ssIso);
-        setThemeVars(t);
-        return t;
-      }
-
-      // Paint a time-appropriate theme immediately; weather refines it on load.
-      paintTheme();
-
-      // Theme Lab (manual time/weather scrubber, used during design only) lives
-      // in theme-lab.js — gitignored, loaded only on localhost so nothing
-      // ships to production.
-      if (/^(localhost|127\.|0\.0\.0\.0|\[::1\])/i.test(location.hostname)) {
-        window.__awipTheme = { nycHour, paintTheme, themeState, AA, AA_ACCENT };
-        const s = document.createElement('script');
-        s.src = 'theme-lab.js';
-        document.body.appendChild(s);
-      }
-
-      const dataPromises = [];
-      // Race each fetch against a timeout so one slow endpoint can't hold up
-      // the whole cascade. Slow ones still update their content when they
-      // arrive (or get hidden on failure) — they just don't block the reveal.
-      // `names` lists the sentence(s) this fetch feeds, so we can tell whether
-      // the real promise or the timeout won the race and keep `pending` (and
-      // therefore the reveal / punctuation logic) in sync.
-      const PER_FETCH_TIMEOUT_MS = 2000;
-      const track = (p, names) => {
-        names = names || [];
-        names.forEach(n => pending.add(n));
-        p.then(() => settleNames(names));
-        const timed = Promise.race([
-          p,
-          new Promise(resolve => setTimeout(resolve, PER_FETCH_TIMEOUT_MS))
-        ]);
-        dataPromises.push(timed);
-        return p;
+      // Weather + sunset: Open-Meteo (WMO weather codes)
+      const WMO = {
+        0: 'clear', 1: 'mostly clear', 2: 'partly cloudy', 3: 'overcast', 45: 'foggy', 48: 'foggy',
+        51: 'drizzly', 53: 'drizzly', 55: 'drizzly', 56: 'freezing drizzle', 57: 'freezing drizzle',
+        61: 'lightly raining', 63: 'raining', 65: 'pouring', 66: 'freezing rain', 67: 'freezing rain',
+        71: 'lightly snowing', 73: 'snowing', 75: 'heavy snow', 77: 'snow grains',
+        80: 'showering', 81: 'showering', 82: 'pouring', 85: 'snowing', 86: 'heavy snow',
+        95: 'thunderstorming', 96: 'thunderstorming with hail', 99: 'thunderstorming with hail'
       };
-
-      // Called once a tracked fetch's real promise resolves (success or
-      // failure — both are already handled by the time this fires, since it's
-      // chained onto the fully-caught promise). If reveal already happened and
-      // any of these names were still pending, this is a straggler: re-run the
-      // punctuation fixers (the visible set just changed) and fade the
-      // sentence in if it wasn't hidden by its own fetch handler.
-      function settleNames(names) {
-        const wasPending = names.some(n => pending.has(n));
-        names.forEach(n => pending.delete(n));
-        if (wasPending && postRan) handleLateResolution(names);
-      }
-
-      function handleLateResolution(names) {
-        names.forEach(name => {
-          const el = document.querySelector('.landing-sentence[data-sentence="' + name + '"]');
-          if (!el || el.hidden || el.style.display === 'none') return;
-          if (el.classList.contains('is-loaded') || el.classList.contains('is-shown')) return;
-          // Mask the paragraph before the reflow so the text shove reads as a
-          // deliberate refocus instead of a shove. Nothing to mask if the whole
-          // paragraph is still display:none (every sentence in it pending).
-          const p = el.closest('.landing-text');
-          const maskable = !!p && p.style.display !== 'none';
-          const reveal = () => {
-            el.classList.remove('is-pending');
-            resettlePunctuation();
-            // Force a layout flush so display:none -> inline commits as its own
-            // frame before the opacity transition kicks in below — otherwise the
-            // two changes coalesce into one recalc and the fade never plays.
-            void el.offsetWidth;
-            el.classList.add('is-shown');
-            if (maskable) p.classList.remove('is-resettling');
-          };
-          if (maskable) {
-            p.classList.add('is-resettling');
-            setTimeout(reveal, 220); // matches .landing-text's mask transition
-          } else {
-            reveal();
-          }
-        });
-      }
-
-      // Weather + sunset: Open-Meteo
-      track(fetch('https://api.open-meteo.com/v1/forecast?latitude=40.7128&longitude=-74.006&current=temperature_2m,weather_code&daily=sunrise,sunset&temperature_unit=fahrenheit&timezone=America/New_York')
-        .then(res => res.json())
+      job(['weather', 'sunset'], fetch('https://api.open-meteo.com/v1/forecast?latitude=40.7128&longitude=-74.006&current=temperature_2m,weather_code&daily=sunset&temperature_unit=fahrenheit&timezone=America/New_York')
+        .then(r => r.json())
         .then(data => {
-          const temp = Math.round(data.current.temperature_2m) + '°F';
-          const condition = WMO[data.current.weather_code] || 'clear';
-          const intro = document.getElementById('intro-weather');
-          if (intro) intro.textContent = temp;
-          const land = document.getElementById('land-weather');
-          if (land) land.textContent = temp + ' and ' + condition;
+          $('weather').textContent = Math.round(data.current.temperature_2m) + '°F and ' + (WMO[data.current.weather_code] || 'clear');
+          show('weather');
+          const iso = data.daily && data.daily.sunset && data.daily.sunset[0];
+          if (!iso) return hide('sunset');
+          const d = new Date(iso);
+          $('sunset').textContent = formatTime12(d);
+          $('sunset-verb').textContent = Date.now() > d.getTime() ? 'set' : 'sets';
+          show('sunset');
+        }));
 
-          const sunsetIso = data.daily && data.daily.sunset && data.daily.sunset[0];
-          if (sunsetIso) {
-            const d = new Date(sunsetIso);
-            const sunsetEl = document.getElementById('land-sunset');
-            if (sunsetEl) sunsetEl.textContent = formatTime12(d);
-            // Past tense once today's sunset has already happened, even though
-            // it's still the same calendar day ("the sun set at 7:42 PM").
-            const verbEl = document.getElementById('land-sunset-verb');
-            if (verbEl) verbEl.textContent = Date.now() > d.getTime() ? 'set' : 'sets';
-          } else {
-            hideSentence('sunset');
-          }
-
-          // Feed live conditions + today's actual sun times to the theme
-          // (unless the Theme Lab is currently forcing values).
-          themeState.liveCode = data.current && data.current.weather_code;
-          themeState.srIso = data.daily && data.daily.sunrise && data.daily.sunrise[0];
-          themeState.ssIso = sunsetIso;
-          paintTheme();
-        })
-        .catch(() => { hideSentence('weather'); hideSentence('sunset'); }), ['weather', 'sunset']);
-
-      // MTA: official JSON feed from camsys (the vendor MTA uses), filter to subway lines with active disruptions
-      const MTA_VERBS_PLURAL = {
-        'Delays': 'are delayed',
-        'Reduced Service': 'have reduced service',
-        'Planned - Suspended': 'are suspended',
-        'Planned - Part Suspended': 'are partly suspended',
-        'Planned - Reroute': 'are rerouted',
-        'Planned - Express to Local': 'are running local'
-      };
-      const MTA_VERBS_SINGULAR = {
-        'Delays': 'is delayed',
-        'Reduced Service': 'has reduced service',
-        'Planned - Suspended': 'is suspended',
-        'Planned - Part Suspended': 'is partly suspended',
-        'Planned - Reroute': 'is rerouted',
-        'Planned - Express to Local': 'is running local'
-      };
-      const MTA_PRIORITY = {
-        'Delays': 5,
-        'Planned - Suspended': 4,
-        'Reduced Service': 3,
-        'Planned - Part Suspended': 2,
-        'Planned - Reroute': 1,
-        'Planned - Express to Local': 0
-      };
-
-      function joinNodes(items, sep, lastSep) {
-        const out = [];
-        items.forEach((item, i) => {
-          if (i > 0) {
-            const isLast = i === items.length - 1;
-            out.push(document.createTextNode(isLast && lastSep ? lastSep : sep));
-          }
-          out.push(item);
-        });
-        return out;
-      }
-
-      track(fetch('https://collector-otp-prod.camsys-apps.com/realtime/serviceStatus')
+      // MTA subway status (camsys, the vendor behind the MTA's own feed)
+      const MTA_PLURAL = { 'Delays': 'are delayed', 'Reduced Service': 'have reduced service', 'Planned - Suspended': 'are suspended', 'Planned - Part Suspended': 'are partly suspended', 'Planned - Reroute': 'are rerouted', 'Planned - Express to Local': 'are running local' };
+      const MTA_SINGULAR = { 'Delays': 'is delayed', 'Reduced Service': 'has reduced service', 'Planned - Suspended': 'is suspended', 'Planned - Part Suspended': 'is partly suspended', 'Planned - Reroute': 'is rerouted', 'Planned - Express to Local': 'is running local' };
+      const MTA_PRIORITY = { 'Delays': 5, 'Planned - Suspended': 4, 'Reduced Service': 3, 'Planned - Part Suspended': 2, 'Planned - Reroute': 1, 'Planned - Express to Local': 0 };
+      job(['mta'], fetch('https://collector-otp-prod.camsys-apps.com/realtime/serviceStatus')
         .then(r => r.ok ? r.json() : Promise.reject())
         .then(data => {
-          const now = Date.now();
-          const subways = (data.routeDetails || []).filter(r => r.mode === 'subway' && r.inService);
-          const affected = [];
-          subways.forEach(r => {
+          const now = Date.now(), affected = [];
+          (data.routeDetails || []).filter(r => r.mode === 'subway' && r.inService).forEach(r => {
             const active = (r.statusDetails || []).filter(d => {
-              if (!MTA_VERBS_PLURAL[d.statusSummary]) return false;
+              if (!MTA_PLURAL[d.statusSummary]) return false;
               const start = d.startDate ? new Date(d.startDate).getTime() : 0;
               const end = d.endDate ? new Date(d.endDate).getTime() : Infinity;
               return start <= now && now <= end;
-            });
-            if (!active.length) return;
-            active.sort((a, b) => (MTA_PRIORITY[b.statusSummary] || 0) - (MTA_PRIORITY[a.statusSummary] || 0));
-            affected.push({ name: r.route, status: active[0].statusSummary });
+            }).sort((a, b) => (MTA_PRIORITY[b.statusSummary] || 0) - (MTA_PRIORITY[a.statusSummary] || 0));
+            if (active.length) affected.push({ name: r.route, status: active[0].statusSummary });
           });
+          if (!affected.length) { fill($('mta'), ['The subway is running normally']); return show('mta'); }
+          const top = affected.map(r => r.status).sort((a, b) => (MTA_PRIORITY[b] || 0) - (MTA_PRIORITY[a] || 0))[0];
+          const lines = affected.filter(r => r.status === top);
+          const parts = ['The '];
+          lines.forEach((r, i) => {
+            if (i) parts.push(i === lines.length - 1 ? ' and ' : ', ');
+            parts.push(chip(r.name, { source: 'MTA via Camsys' }));
+          });
+          parts.push(' ' + (lines.length > 1 ? MTA_PLURAL : MTA_SINGULAR)[top]);
+          fill($('mta'), parts);
+          show('mta');
+        }));
 
-          const target = document.getElementById('land-mta');
-          if (!target) return;
-          while (target.firstChild) target.removeChild(target.firstChild);
-
-          if (!affected.length) {
-            target.textContent = 'the subway is running normally';
-            return;
-          }
-
-          const groups = {};
-          affected.forEach(r => { (groups[r.status] ||= []).push(r); });
-          const topStatus = Object.keys(groups).sort((a, b) => (MTA_PRIORITY[b] || 0) - (MTA_PRIORITY[a] || 0))[0];
-          const lines = groups[topStatus];
-          const isPlural = lines.length > 1;
-          const verb = (isPlural ? MTA_VERBS_PLURAL : MTA_VERBS_SINGULAR)[topStatus];
-          target.appendChild(document.createTextNode('the '));
-          const bullets = lines.map(r => widget(r.name, { source: 'MTA via Camsys' }));
-          joinNodes(bullets, ' ', ' and ').forEach(n => target.appendChild(n));
-          target.appendChild(document.createTextNode(' ' + verb));
-        })
-        .catch(() => hideSentence('mta')), ['mta']);
-
-      // Mets game today. Use the date in Eastern time, not UTC — in the evening
-      // ET, toISOString() has already rolled over to tomorrow, which made the
-      // widget show tomorrow's game while still saying "tonight".
+      // Mets game today, by the date in Eastern time
       const MLB_TODAY = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
-      track(fetch('https://statsapi.mlb.com/api/v1/schedule?sportId=1&teamId=121&date=' + MLB_TODAY + '&hydrate=team(record),linescore')
-        .then(res => res.json())
+      job(['mets'], fetch('https://statsapi.mlb.com/api/v1/schedule?sportId=1&teamId=121&date=' + MLB_TODAY + '&hydrate=team(record),linescore')
+        .then(r => r.json())
         .then(data => {
           const game = data.dates && data.dates[0] && data.dates[0].games && data.dates[0].games[0];
-          if (!game) { hideSentence('mets'); return; }
-          const mets = game.teams.home.team.id === 121 ? game.teams.home : game.teams.away;
-          const opp = game.teams.home.team.id === 121 ? game.teams.away : game.teams.home;
+          if (!game) return hide('mets');
           const isHome = game.teams.home.team.id === 121;
-          const metsRec = mets.leagueRecord ? '(' + mets.leagueRecord.wins + '‑' + mets.leagueRecord.losses + ')' : '';
-          const oppRec = opp.leagueRecord ? '(' + opp.leagueRecord.wins + '‑' + opp.leagueRecord.losses + ')' : '';
-          const oppName = opp.team.teamName;
+          const mets = isHome ? game.teams.home : game.teams.away, opp = isHome ? game.teams.away : game.teams.home;
+          const rec = t => t.leagueRecord ? '(' + t.leagueRecord.wins + '‑' + t.leagueRecord.losses + ')' : '';
+          const src = { source: 'MLB Stats API' };
+          const metsChip = chip('Mets', { aside: rec(mets), ...src }), oppChip = chip(opp.team.teamName, { aside: rec(opp), ...src });
+          const ls = game.linescore, runs = side => ls && ls.teams && ls.teams[side] ? (ls.teams[side].runs ?? 0) : 0;
+          const metsR = runs(isHome ? 'home' : 'away'), oppR = runs(isHome ? 'away' : 'home');
+          const score = ' ' + metsR + '‑' + oppR;
           const state = game.status.abstractGameState;
-          const gameTime = new Date(game.gameDate);
-
-          const target = document.getElementById('land-mets');
-          if (!target) return;
-          while (target.firstChild) target.removeChild(target.firstChild);
-
-          const ls = game.linescore;
-          const homeR = ls && ls.teams && ls.teams.home ? (ls.teams.home.runs ?? 0) : 0;
-          const awayR = ls && ls.teams && ls.teams.away ? (ls.teams.away.runs ?? 0) : 0;
-          const metsR = isHome ? homeR : awayR;
-          const oppR = isHome ? awayR : homeR;
-          const score = metsR + '‑' + oppR;
-
-          target.appendChild(document.createTextNode('the '));
-
           if (state === 'Live') {
-            target.appendChild(widget('Mets', { aside: metsRec, source: 'MLB Stats API' }));
             const verb = metsR > oppR ? ' lead the ' : metsR < oppR ? ' trail the ' : ' are tied with the ';
-            target.appendChild(document.createTextNode(verb));
-            target.appendChild(widget(oppName, { aside: oppRec, source: 'MLB Stats API' }));
-            target.appendChild(document.createTextNode(' ' + score));
-            if (ls && ls.currentInningOrdinal) {
-              target.appendChild(document.createTextNode(' in the ' + ls.inningState.toLowerCase() + ' of the ' + ls.currentInningOrdinal));
-            }
+            const inning = ls && ls.currentInningOrdinal ? ' in the ' + ls.inningState.toLowerCase() + ' of the ' + ls.currentInningOrdinal : '';
+            fill($('mets'), ['The ', metsChip, verb, oppChip, score + inning]);
           } else if (state === 'Final') {
-            target.appendChild(widget('Mets', { aside: metsRec, source: 'MLB Stats API' }));
-            const verb = metsR > oppR ? ' beat the ' : ' lost to the ';
-            target.appendChild(document.createTextNode(verb));
-            target.appendChild(widget(oppName, { aside: oppRec, source: 'MLB Stats API' }));
-            target.appendChild(document.createTextNode(' ' + score));
+            fill($('mets'), ['The ', metsChip, metsR > oppR ? ' beat the ' : ' lost to the ', oppChip, score]);
           } else {
-            target.appendChild(widget('Mets', { aside: metsRec, source: 'MLB Stats API' }));
-            target.appendChild(document.createTextNode(isHome ? ' host the ' : ' visit the '));
-            target.appendChild(widget(oppName, { aside: oppRec, source: 'MLB Stats API' }));
-            target.appendChild(document.createTextNode(' tonight at '));
-            target.appendChild(widget(formatTime12(gameTime), { source: 'MLB Stats API' }));
+            fill($('mets'), ['The ', metsChip, isHome ? ' host the ' : ' visit the ', oppChip, ' tonight at ', chip(formatTime12(new Date(game.gameDate)), src)]);
           }
-        })
-        .catch(() => hideSentence('mets')), ['mets']);
+          show('mets');
+        }));
 
-      // Worker proxy for data sources without browser-friendly CORS.
-      // Deploy cloudflare-worker-data-proxy.js, then set WORKER_BASE (no trailing slash).
-      // If empty, S&P falls back to the Finnhub SPY ETF route, and top US Google search hides.
+      // S&P 500 YTD. Prefer the Worker (real ^SPX from stooq); fall back to SPY.
+      // SPX_YEAR_START: last close of the prior year (update each January).
+      // SPY_YEAR_START: calibrated so SPY YTD matches SPX YTD; re-anchor with
+      //   (current SPY close) / (1 + current SPX YTD as decimal).
       const WORKER_BASE = 'https://orange-bread-05b4.smmhrdmn.workers.dev';
-
-      // S&P 500 YTD. Prefer the Worker (real ^SPX index from stooq); fall back to SPY ETF + calibration.
-      // SPX_YEAR_START is the actual S&P 500 close on the last trading day of the prior year.
-      // SPY_YEAR_START is calibrated so SPY-based YTD matches actual SPX YTD on the date of last update;
-      //   it drifts ~0.3%/quarter due to SPY dividends — re-anchor anytime via
-      //   SPY_YEAR_START = (current SPY close) / (1 + current SPX YTD as decimal)
-      const SPX_YEAR_START = 6845.50;  // 2025-12-31 ^SPX close (update each January)
-      const SPY_YEAR_START = 682.92;   // calibrated 2026-05-25: matches +9.17% YTD vs SPX 7473.47
-
-      function fetchSP500YTD() {
-        if (WORKER_BASE) {
-          return fetch(WORKER_BASE + '/spx')
-            .then(r => r.ok ? r.text() : Promise.reject())
-            .then(csv => {
-              const cols = csv.trim().split('\n')[1].split(',');
-              const close = parseFloat(cols[6]);
-              if (!isFinite(close) || close === 0) throw new Error('bad spx');
-              return { current: close, yearStart: SPX_YEAR_START };
-            });
-        }
-        return fetch('https://finnhub.io/api/v1/quote?symbol=SPY&token=d8ab2jhr01ql25r6r6r0d8ab2jhr01ql25r6r6rg')
-          .then(res => res.json())
-          .then(q => {
-            if (!q || typeof q.c !== 'number' || q.c === 0) throw new Error('bad spy');
+      const SPX_YEAR_START = 6845.50;  // 2025-12-31 ^SPX close
+      const SPY_YEAR_START = 682.92;   // calibrated 2026-05-25
+      const spx = WORKER_BASE
+        ? fetch(WORKER_BASE + '/spx').then(r => r.ok ? r.text() : Promise.reject()).then(csv => {
+            const close = parseFloat(csv.trim().split('\n')[1].split(',')[6]);
+            if (!isFinite(close) || !close) throw new Error('bad spx');
+            return { current: close, yearStart: SPX_YEAR_START };
+          })
+        : fetch('https://finnhub.io/api/v1/quote?symbol=SPY&token=d8ab2jhr01ql25r6r6r0d8ab2jhr01ql25r6r6rg').then(r => r.json()).then(q => {
+            if (!q || typeof q.c !== 'number' || !q.c) throw new Error('bad spy');
             return { current: q.c, yearStart: SPY_YEAR_START };
           });
+      job(['snp'], spx.then(({ current, yearStart }) => {
+        const pct = (current - yearStart) / yearStart * 100, abs = Math.abs(pct).toFixed(1) + '%';
+        $('snp').textContent = Math.abs(pct) < 0.05 ? 'flat YTD' : (pct > 0 ? 'up ' : 'down ') + abs + ' YTD';
+        show('snp');
+      }));
+
+      // #1 article from Wikipedia's weekly Top 25 Report (human-curated, so no
+      // bot-inflated junk). Reports cover Sun–Sat weeks and publish a few days
+      // late, so walk back from the latest Saturday until one exists.
+      const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      function top25Title(sat) {
+        const sun = new Date(sat);
+        sun.setUTCDate(sat.getUTCDate() - 6);
+        const m1 = MONTHS[sun.getUTCMonth()], m2 = MONTHS[sat.getUTCMonth()];
+        const range = m1 === m2 ? m1 + ' ' + sun.getUTCDate() + ' to ' + sat.getUTCDate() : m1 + ' ' + sun.getUTCDate() + ' to ' + m2 + ' ' + sat.getUTCDate();
+        return 'Wikipedia:Top 25 Report/' + range + ', ' + sat.getUTCFullYear();
       }
-
-      track(fetchSP500YTD()
-        .then(({ current, yearStart }) => {
-          const pct = ((current - yearStart) / yearStart) * 100;
-          const abs = Math.abs(pct).toFixed(1) + '%';
-          let label;
-          if (Math.abs(pct) < 0.05) label = 'flat YTD';
-          else if (pct > 0) label = 'up ' + abs + ' YTD';
-          else label = 'down ' + abs + ' YTD';
-          const el = document.getElementById('land-snp');
-          if (el) el.textContent = label;
-        })
-        .catch(() => hideSentence('snp')), ['snp']);
-
-      // #1 article from Wikipedia's weekly Top 25 Report — a human-curated list,
-      // so it avoids the bot-inflated junk (e.g. ".xxx") that turns up in the raw
-      // daily pageview rankings. Reports cover Sun–Sat weeks and publish a few
-      // days later, so we start at the most recent Saturday and walk back until a
-      // published report exists.
-      const WIKI_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June',
-        'July', 'August', 'September', 'October', 'November', 'December'];
-
-      function top25Title(saturday) {
-        const sun = new Date(saturday);
-        sun.setUTCDate(saturday.getUTCDate() - 6);
-        const m1 = WIKI_MONTHS[sun.getUTCMonth()], d1 = sun.getUTCDate();
-        const m2 = WIKI_MONTHS[saturday.getUTCMonth()], d2 = saturday.getUTCDate();
-        const yr = saturday.getUTCFullYear();
-        const range = m1 === m2
-          ? m1 + ' ' + d1 + ' to ' + d2 + ', ' + yr
-          : m1 + ' ' + d1 + ' to ' + m2 + ' ' + d2 + ', ' + yr;
-        return 'Wikipedia:Top 25 Report/' + range;
-      }
-
-      // Rank 1 is the first mainspace wikilink inside the report's table (the
-      // header row has none, and the image cell uses File: links we skip).
-      function parseTop25Rank1(wikitext) {
-        const start = wikitext.indexOf('{|');
-        const body = start >= 0 ? wikitext.slice(start) : wikitext;
+      function rank1(wikitext) {
+        const start = wikitext.indexOf('{|'), body = start >= 0 ? wikitext.slice(start) : wikitext;
         const re = /\[\[([^\]|#]+)(?:\|[^\]]*)?\]\]/g;
-        let m;
-        while ((m = re.exec(body))) {
-          const target = m[1].trim();
-          if (target.startsWith(':') ||
-              /^(File|Image|Category|Wikipedia|Help|Template|Portal|wikt|w):/i.test(target)) continue;
-          return target;
+        for (let m; (m = re.exec(body));) {
+          const t = m[1].trim();
+          if (t.startsWith(':') || /^(File|Image|Category|Wikipedia|Help|Template|Portal|wikt|w):/i.test(t)) continue;
+          return t;
         }
         return null;
       }
-
-      async function fetchWikiTop() {
+      async function wikiTop() {
         const now = new Date();
         const sat = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-        sat.setUTCDate(sat.getUTCDate() - ((sat.getUTCDay() + 1) % 7)); // back up to Saturday
+        sat.setUTCDate(sat.getUTCDate() - ((sat.getUTCDay() + 1) % 7));
         for (let back = 0; back < 5; back++) {
           const wk = new Date(sat);
           wk.setUTCDate(sat.getUTCDate() - back * 7);
           try {
-            const url = 'https://en.wikipedia.org/w/api.php?action=parse&page=' +
-              encodeURIComponent(top25Title(wk)) +
-              '&prop=wikitext&format=json&formatversion=2&origin=*';
-            const r = await fetch(url);
+            const r = await fetch('https://en.wikipedia.org/w/api.php?action=parse&page=' + encodeURIComponent(top25Title(wk)) + '&prop=wikitext&format=json&formatversion=2&origin=*');
             if (!r.ok) continue;
             const data = await r.json();
-            if (data.error || !data.parse || !data.parse.wikitext) continue; // not published yet
-            const article = parseTop25Rank1(data.parse.wikitext);
+            const article = data.parse && data.parse.wikitext && rank1(data.parse.wikitext);
             if (article) return article;
-          } catch (e) { /* try the previous week */ }
+          } catch (e) { /* try the week before */ }
         }
         return null;
       }
+      job(['trends'], wikiTop().then(article => {
+        if (!article) return hide('trends');
+        const a = $('trends');
+        a.textContent = article;
+        a.href = 'https://en.wikipedia.org/wiki/' + encodeURIComponent(article.replace(/ /g, '_'));
+        show('trends');
+      }));
 
-      track(fetchWikiTop()
-        .then(article => {
-          if (!article) { hideSentence('trends'); return; }
-          const a = document.getElementById('land-trends');
-          if (!a) return;
-          a.textContent = article;
-          a.href = 'https://en.wikipedia.org/wiki/' + encodeURIComponent(article.replace(/ /g, '_'));
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-        })
-        .catch(() => hideSentence('trends')), ['trends']);
-
-      // ISS location → reverse geocode
-      track(fetch('https://api.wheretheiss.at/v1/satellites/25544')
-        .then(res => res.json())
+      // Where the ISS is, reverse-geocoded to an ocean or country
+      const THE_COUNTRIES = new Set(['United States', 'United States of America', 'USA', 'United Kingdom', 'UK', 'Netherlands', 'Philippines', 'Bahamas', 'Maldives', 'Seychelles', 'Comoros', 'Gambia', 'Czech Republic', 'Dominican Republic', 'Central African Republic', 'United Arab Emirates', 'Vatican City', 'Democratic Republic of the Congo', 'Republic of the Congo', 'Marshall Islands', 'Solomon Islands', 'Cayman Islands', 'Falkland Islands', 'Faroe Islands', 'Cook Islands']);
+      job(['iss'], fetch('https://api.wheretheiss.at/v1/satellites/25544')
+        .then(r => r.json())
         .then(pos => fetch('https://api-bdc.io/data/reverse-geocode-client?latitude=' + pos.latitude + '&longitude=' + pos.longitude + '&localityLanguage=en'))
-        .then(res => res.json())
+        .then(r => r.json())
         .then(geo => {
-          // Countries/regions that take the definite article in English
-          const THE_COUNTRIES = new Set([
-            'United States', 'United States of America', 'USA',
-            'United Kingdom', 'UK',
-            'Netherlands', 'Philippines', 'Bahamas', 'Maldives',
-            'Seychelles', 'Comoros', 'Gambia',
-            'Czech Republic', 'Dominican Republic', 'Central African Republic',
-            'United Arab Emirates', 'Vatican City',
-            'Democratic Republic of the Congo', 'Republic of the Congo',
-            'Marshall Islands', 'Solomon Islands', 'Cayman Islands',
-            'Falkland Islands', 'Faroe Islands', 'Cook Islands'
-          ]);
-
           let label, prefix = '';
-          if (geo && geo.localityInfo && geo.localityInfo.informative) {
-            const ocean = geo.localityInfo.informative.find(i => /ocean|sea/i.test(i.name || ''));
-            if (ocean) { label = ocean.name; prefix = 'the '; }
-          }
+          const ocean = geo && geo.localityInfo && geo.localityInfo.informative && geo.localityInfo.informative.find(i => /ocean|sea/i.test(i.name || ''));
+          if (ocean) { label = ocean.name; prefix = 'the '; }
           if (!label && geo && geo.countryName) {
-            // Strip any trailing parenthetical, e.g.
-            //   "United States of America (the)" → "United States of America"
-            //   "Congo (the Democratic Republic of the)" → "Congo"
-            //   "Korea (the Republic of)" → "Korea"
             label = geo.countryName.replace(/\s*\([^)]*\)\s*$/, '').trim();
             if (THE_COUNTRIES.has(label)) prefix = 'the ';
           }
-          if (!label) { hideSentence('iss'); return; }
-          const el = document.getElementById('land-iss');
-          if (!el) return;
-          while (el.firstChild) el.removeChild(el.firstChild);
-          if (prefix) el.appendChild(document.createTextNode(prefix));
-          el.appendChild(widget(label, { source: 'wheretheiss.at + BigDataCloud' }));
-        })
-        .catch(() => hideSentence('iss')), ['iss']);
+          if (!label) return hide('iss');
+          fill($('iss'), [prefix, chip(label, { source: 'wheretheiss.at + BigDataCloud' })]);
+          show('iss');
+        }));
 
-      // On this day
-      //
-      // Cleans Wikipedia's "on this day" list-page text for mid-sentence use
-      // inside "On this day in YEAR, TEXT." Strips context prefixes
-      // ("American Civil War: ..."), image-reference parentheticals
-      // ("(pictured)"), lowercases a safe leading article, and removes the
-      // trailing period (the template already supplies one).
-      function cleanOtdText(text) {
-        if (!text) return text;
-        let s = text;
-
-        // Strip a leading context prefix like "American Civil War: The
-        // Battle of Gettysburg began". Guard against stripping time-like
-        // colons ("At 12:30, ...") by requiring the character before the
-        // colon to be a letter, and requiring the prefix to either contain a
-        // space or be a single capitalized word of at least 4 characters.
-        const prefixMatch = s.match(/^([A-Z][^:]{2,60}):\s+(?=[A-Za-z])/);
-        if (prefixMatch) {
-          const prefix = prefixMatch[1];
-          const charBeforeColon = prefix.charAt(prefix.length - 1);
-          const hasSpace = prefix.indexOf(' ') !== -1;
-          const isSingleCapitalizedWord = !hasSpace && /^[A-Z][A-Za-z]{3,}$/.test(prefix);
-          if (/[A-Za-z]/.test(charBeforeColon) && (hasSpace || isSingleCapitalizedWord)) {
-            s = s.slice(prefixMatch[0].length);
-          }
+      // On this day: Wikipedia's selected events, tidied for "In YEAR, TEXT."
+      function cleanOtd(s) {
+        const pre = s.match(/^([A-Z][^:]{2,60}):\s+(?=[A-Za-z])/);
+        if (pre) {
+          const p = pre[1], spaced = p.indexOf(' ') !== -1;
+          if (/[A-Za-z]$/.test(p) && (spaced || /^[A-Z][A-Za-z]{3,}$/.test(p))) s = s.slice(pre[0].length);
         }
-
-        // Strip image-reference parentheticals like "(pictured)" / "(pictured, top)" / "(left, depicted)".
-        s = s
+        return s
           .replace(/\s*\([^)]*\b(?:pictured|depicted|shown|illustrated|image|photo)\b[^)]*\)/gi, '')
-          .replace(/\s{2,}/g, ' ');
-
-        // Lowercase a safe leading article: "The first..." -> "the first...",
-        // but keep "The Beatles..." capitalized since the next word is a proper noun.
-        s = s.replace(/^(The|A|An)(\s+)([a-z])/, (_, article, ws, letter) => article.toLowerCase() + ws + letter);
-
-        // Strip the trailing sentence period (the template already has one).
-        s = s.replace(/\.$/, '');
-
-        return s;
+          .replace(/\s{2,}/g, ' ')
+          .replace(/^(The|A|An)(\s+)([a-z])/, (_, a, ws, l) => a.toLowerCase() + ws + l)
+          .replace(/\.$/, '');
       }
-
       const today = new Date();
-      const mm = String(today.getMonth() + 1).padStart(2, '0');
-      const dd = String(today.getDate()).padStart(2, '0');
-      track(fetch('https://en.wikipedia.org/api/rest_v1/feed/onthisday/selected/' + mm + '/' + dd)
-        .then(res => res.json())
+      const mmdd = String(today.getMonth() + 1).padStart(2, '0') + '/' + String(today.getDate()).padStart(2, '0');
+      job(['otd'], fetch('https://en.wikipedia.org/api/rest_v1/feed/onthisday/selected/' + mmdd)
+        .then(r => r.json())
         .then(data => {
-          const events = (data.selected || []).filter(e => e.text && e.year && e.year > 0);
-          if (!events.length) { hideSentence('otd'); return; }
-          const cleaned = events.map(e => ({ event: e, text: cleanOtdText(e.text) }));
-          // Prefer entries short enough to read well mid-sentence; if none
-          // qualify, fall back to the shortest entry available.
-          let candidates = cleaned.filter(c => c.text.length <= 120);
-          if (!candidates.length) {
-            const minLen = Math.min(...cleaned.map(c => c.text.length));
-            candidates = cleaned.filter(c => c.text.length === minLen);
-          }
-          const pick = candidates[Math.floor(Math.random() * candidates.length)];
-          const yearEl = document.getElementById('land-otd-year');
-          const textEl = document.getElementById('land-otd-text');
-          if (yearEl) yearEl.textContent = pick.event.year;
-          if (textEl) textEl.textContent = pick.text;
-        })
-        .catch(() => hideSentence('otd')), ['otd']);
+          const events = (data.selected || []).filter(e => e.text && e.year > 0).map(e => ({ year: e.year, text: cleanOtd(e.text) }));
+          if (!events.length) return hide('otd');
+          let pool = events.filter(e => e.text.length <= 120);
+          if (!pool.length) { const min = Math.min(...events.map(e => e.text.length)); pool = events.filter(e => e.text.length === min); }
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          $('otd-year').textContent = pick.year;
+          $('otd-text').textContent = pick.text;
+          show('otd');
+        }));
 
-      // Undoes preventOrphanPunctuation()'s wrapping: moves each wrapped
-      // widget (and the punctuation text node it captured) back out of its
-      // .nowrap span, then merges the punctuation text back into its
-      // neighbor. This is what makes the fixers idempotent — every
-      // resettlePunctuation() run starts from the same pristine DOM shape
-      // that capturePunctuationOriginals() snapshotted, no matter how many
-      // times (or in what order) the fixers have already run.
-      function unwrapNowrap() {
-        document.querySelectorAll('.landing-text .nowrap').forEach(wrapper => {
-          const parent = wrapper.parentNode;
-          if (!parent) return;
-          while (wrapper.firstChild) parent.insertBefore(wrapper.firstChild, wrapper);
-          parent.removeChild(wrapper);
-          parent.normalize(); // re-merge the punctuation text node with its neighbor
+      window.pillsReady = Promise.race([
+        Promise.allSettled(jobs),
+        new Promise(resolve => setTimeout(resolve, MAX_WAIT_MS)),
+      ]).then(() => {
+        // a pill whose every sentence failed or is still loading sits out
+        document.querySelectorAll('.pill').forEach(p => {
+          const lines = p.querySelectorAll('.pill-body > *');
+          if (lines.length && [...lines].every(l => l.hidden)) p.hidden = true;
         });
-      }
-
-      // Keep widgets and adjacent punctuation on the same line so commas don't orphan after a wrap.
-      function preventOrphanPunctuation() {
-        unwrapNowrap();
-        document.querySelectorAll('.landing-text .widget').forEach(w => {
-          const next = w.nextSibling;
-          if (!next || next.nodeType !== Node.TEXT_NODE) return;
-          const match = next.textContent.match(/^([,;.])/);
-          if (!match) return;
-          next.textContent = next.textContent.slice(1);
-          const wrapper = document.createElement('span');
-          wrapper.className = 'nowrap';
-          w.parentNode.insertBefore(wrapper, w);
-          wrapper.appendChild(w);
-          wrapper.appendChild(document.createTextNode(match[1]));
-        });
-      }
-
-      // Both fixers are independently re-run-safe (each unwraps before it
-      // does anything else) — this just runs them as the pair they're
-      // always needed as. Called everywhere the visible-sentence set can
-      // change.
-      function resettlePunctuation() {
-        fixTrailingPunctuation();
-        preventOrphanPunctuation();
-      }
-
-      function postProcessLanding() {
-        resettlePunctuation();
-        // One unified cascade: every element with --i fades in together, top to bottom.
-        // Nothing is visible until all data has loaded and widgets are formatted,
-        // so the cascade plays once, smoothly, identical every visit. Sentences
-        // still waiting on a slow fetch sit out the cascade entirely (display:
-        // none, see .is-pending) — they fade in on their own (see
-        // handleLateResolution) once their data arrives.
-        document.querySelectorAll('.landing-name, .landing-sentence, .landing-cta-link').forEach(el => {
-          if (el.dataset.sentence && pending.has(el.dataset.sentence)) {
-            el.classList.add('is-pending');
-            return;
-          }
-          el.classList.add('is-loaded');
-        });
-      }
-
-      let postRan = false;
-      const runPost = () => { if (postRan) return; postRan = true; postProcessLanding(); };
-      Promise.allSettled(dataPromises).then(runPost);
-      setTimeout(runPost, 3500); // safety net — caps total wait
-
+        ready = true;
+      });
     })();
   </script>
 
   <script type="module">
-    // Interaction sound cues (Cuelume, synthesized via Web Audio — no files).
-    // Delegated so runtime-generated pills (weather, Mets, ISS…) are covered
-    // without touching the widget() factory.
+    // Hover sound cues (Cuelume, synthesized via Web Audio — no files).
     import { play } from 'https://esm.sh/cuelume';
-
-    // Hover cues only make sense (and only fire reliably) on real pointers.
     if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      let lastHovered = null;
-      document.addEventListener('mouseover', (e) => {
-        const link = e.target.closest('a');
-        const pill = link ? null : e.target.closest('.widget');
-        const hit = link || pill;
-        if (!hit || hit === lastHovered) return;
-        lastHovered = hit;
-        play(link ? 'tick' : 'whisper');
+      let last = null;
+      document.addEventListener('mouseover', e => {
+        const hit = e.target.closest('.pill.is-open a, .pill.is-open .chip');
+        if (!hit || hit === last) return;
+        last = hit;
+        play(hit.matches('a') ? 'tick' : 'whisper');
       });
-      document.addEventListener('mouseout', (e) => {
-        if (lastHovered && !lastHovered.contains(e.relatedTarget)) lastHovered = null;
-      });
+      document.addEventListener('mouseout', e => { if (last && !last.contains(e.relatedTarget)) last = null; });
     }
-
-    document.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('a')) play('press');
-    });
   </script>
+  <script src="pop.js" defer></script>
 </body>
 
 </html>

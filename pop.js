@@ -37,6 +37,10 @@
     splashOut: 0.6,     // cells/step, plus up to 0.8 random
     splashUp: 0.6,      // cells/step, plus up to 0.9 random
     popNudge: 0.5,      // m/s sideways given to neighbours when a pill pops
+    knockFrom: 220,     // px/s of speed lost in one step that counts as a hit
+    knockFull: 1400,    // px/s more than that is a full-volume hit
+    knockEach: 140,     // ms: one pill knocks at most this often
+    knockGap: 45,       // ms: and the whole pile at most this often
     dragStrength: 12,
   };
 
@@ -832,17 +836,37 @@
     // Fixed timestep against real time, so 60Hz and 120Hz displays run the
     // same simulation speed. Physics at 120Hz, sand at 60Hz.
     const STEP = 1000 / P.hz;
+    // A pill that suddenly loses speed has hit something: it knocks, louder
+    // the harder it landed. Browsers keep audio off until the first click or
+    // tap, so the very first drop is silent; after that, pops, drags and
+    // throws make the pile clatter. Rate-limited so a settling pile murmurs
+    // rather than buzzes.
+    let lastKnock = 0;
+    function knocks(now) {
+      for (const e of entries) {
+        if (e.tween || (grab && grab.entry === e)) continue;
+        const v = e.body.linvel(), hit = e.vPrev - Math.hypot(v.x, v.y) * S;
+        if (hit < P.knockFrom) continue;
+        if (now - (e.knockedAt || 0) < P.knockEach || now - lastKnock < P.knockGap) continue;
+        e.knockedAt = lastKnock = now;
+        const volume = Math.min(1, 0.15 + 0.85 * (hit - P.knockFrom) / P.knockFull);
+        const emphasis = hit > P.knockFrom + P.knockFull * 0.6 ? 'strong' : hit < P.knockFrom * 2 ? 'subtle' : 'normal';
+        if (cues) cues.play('tap', { theme: 'bubble', volume, emphasis });
+      }
+    }
+
     const SAND_EVERY = Math.max(1, Math.round(P.hz / 60));   // sand runs at 60Hz
     let last = performance.now(), acc = 0, tick = 0;
     function frame(now) {
       acc += Math.min(50, now - last);
       last = now;
       while (acc >= STEP) {
-        for (const e of entries) { const t = e.body.translation(); e.prev = { x: t.x, y: t.y, a: e.body.rotation() }; }
+        for (const e of entries) { const t = e.body.translation(), v = e.body.linvel(); e.prev = { x: t.x, y: t.y, a: e.body.rotation() }; e.vPrev = Math.hypot(v.x, v.y) * S; }
         growStep(STEP);
         stepGrab();
         separateDeep();
         world.step();
+        knocks(now);
         arrive();
         if (++tick % SAND_EVERY === 0) {
           markSolids();

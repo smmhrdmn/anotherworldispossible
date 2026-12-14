@@ -104,6 +104,31 @@
     else cuesReady.then(m => m && m.play(name));
   }
 
+  // Haptics, for phones on silent. Android: the Vibration API. iPhone Safari
+  // has no such API, but from iOS 18 it gives a system tick when a switch
+  // control is toggled, so clicking a hidden one's label inside the tap
+  // does the same job. Elsewhere this does nothing.
+  let tickLabel = null;
+  function iosTick() {
+    if (!tickLabel) {
+      tickLabel = document.createElement('label');
+      tickLabel.setAttribute('aria-hidden', 'true');
+      tickLabel.style.cssText = 'position:fixed;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.setAttribute('switch', '');
+      input.tabIndex = -1;
+      tickLabel.appendChild(input);
+      document.body.appendChild(tickLabel);
+    }
+    tickLabel.click();
+  }
+  const HAPTICS = { open: [8], pop: [14, 50, 22] };
+  function haptic(kind) {
+    if (navigator.vibrate) navigator.vibrate(HAPTICS[kind]);
+    else if (matchMedia('(pointer: coarse)').matches) iosTick();
+  }
+
   function build(R) {
     const stage = document.querySelector('.pills');
     const sandCanvas = document.createElement('canvas');
@@ -503,6 +528,7 @@
         other.body.applyImpulse({ x: Math.sign(dx) * k, y: 0 }, true);
       }
       playCue('tap');      // pop: the glassy tap
+      haptic('pop');
     }
 
     // First click opens a pill right where it sits: its shape grows a little
@@ -526,6 +552,7 @@
       entry.body.wakeUp();
       entry.openedAt = performance.now();
       playCue('select');   // open: the same detent as hovering a link
+      haptic('open');
       fitBudget(entry);
     }
 

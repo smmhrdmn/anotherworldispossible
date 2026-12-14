@@ -355,14 +355,14 @@
 
   <script type="module">
     // Hover sound cues (Cuelume, synthesized via Web Audio — no files).
-    import { play } from 'https://esm.sh/cuelume';
+    import { play } from 'https://esm.sh/cuelume@0.2.10';
     if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       let last = null;
       document.addEventListener('mouseover', e => {
         const hit = e.target.closest('.pill.is-open a, .pill.is-open .chip');
         if (!hit || hit === last) return;
         last = hit;
-        play(hit.matches('a') ? 'tick' : 'whisper');
+        play('select');
       });
       document.addEventListener('mouseout', e => { if (last && !last.contains(e.relatedTarget)) last = null; });
     }

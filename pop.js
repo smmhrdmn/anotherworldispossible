@@ -94,8 +94,14 @@
     if (body) body.style.width = '';
   }
 
+  // Load the sound cues up front: a cue has to play inside the click or tap
+  // itself, and Safari stays silent for one played after waiting on a load.
+  // Same pinned URL as the hover cues in index.html, so both share one module.
+  let cues = null;
+  const cuesReady = import('https://esm.sh/cuelume@0.2.10').then(m => (cues = m), () => null);
   function playCue(name) {
-    import('https://esm.sh/cuelume').then(m => m.play(name)).catch(() => {});
+    if (cues) cues.play(name);
+    else cuesReady.then(m => m && m.play(name));
   }
 
   function build(R) {
@@ -496,7 +502,7 @@
         const k = other.body.mass() * P.popNudge * (1 - dist / 260);
         other.body.applyImpulse({ x: Math.sign(dx) * k, y: 0 }, true);
       }
-      playCue('press');
+      playCue('tap');      // pop: the glassy tap
     }
 
     // First click opens a pill right where it sits: its shape grows a little
@@ -519,7 +525,7 @@
       entry.tween = { w0: entry.w, h0: entry.h, w1, h1, p: 0 };
       entry.body.wakeUp();
       entry.openedAt = performance.now();
-      playCue('tick');
+      playCue('select');   // open: the same detent as hovering a link
       fitBudget(entry);
     }
 
